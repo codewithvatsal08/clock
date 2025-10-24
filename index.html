@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Beautiful Circular Clock</title>
+<style>
+body {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.clock {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  border: 12px solid #4e54c8;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #fff, #e0e0e0);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: #4e54c8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom;
+  background: #333;
+  border-radius: 4px;
+}
+
+.hour {
+  width: 8px;
+  height: 120px;
+  margin-left: -4px;
+  margin-bottom: -120px;
+}
+
+.minute {
+  width: 6px;
+  height: 170px;
+  margin-left: -3px;
+  margin-bottom: -170px;
+  background: #555;
+}
+
+.second {
+  width: 4px;
+  height: 190px;
+  margin-left: -2px;
+  margin-bottom: -190px;
+  background: #d9534f;
+}
+
+.number {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+}
+
+/* Position the numbers around the clock face */
+.number1 { top: 10%; left: 80%; }
+.number2 { top: 25%; left: 92%; }
+.number3 { top: 50%; left: 97%; }
+.number4 { top: 75%; left: 92%; }
+.number5 { top: 90%; left: 50%; }
+.number6 { top: 75%; left: 8%; }
+.number7 { top: 50%; left: 3%; }
+.number8 { top: 25%; left: 8%; }
+.number9 { top: 10%; left: 20%; }
+.number10 { top: 25%; left: 4%; }
+.number11 { top: 50%; left: 1%; }
+.number12 { top: 75%; left: 4%; }
+</style>
+</head>
+<body>
+<div class="clock">
+  <!-- Clock Numbers -->
+  <div class="number number1">1</div>
+  <div class="number number2">2</div>
+  <div class="number number3">3</div>
+  <div class="number number4">4</div>
+  <div class="number number5">5</div>
+  <div class="number number6">6</div>
+  <div class="number number7">7</div>
+  <div class="number number8">8</div>
+  <div class="number number9">9</div>
+  <div class="number number10">10</div>
+  <div class="number number11">11</div>
+  <div class="number number12">12</div>
+  
+  <!-- Hands -->
+  <div class="hand hour" id="hourHand"></div>
+  <div class="hand minute" id="minuteHand"></div>
+  <div class="hand second" id="secondHand"></div>
+  <!-- Center circle -->
+  <div class="center"></div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const seconds = now.getSeconds();
+  const minutes = now.getMinutes();
+  const hours = now.getHours();
+
+  const secondDeg = seconds * 6; // 360/60
+  const minuteDeg = minutes * 6 + seconds * 0.1; // 360/60 + seconds correction
+  const hourDeg = (hours % 12) * 30 + minutes * 0.5; // 360/12 + minutes correction
+
+  document.getElementById('secondHand').style.transform = `translate(-50%, 0) rotate(${secondDeg}deg)`;
+  document.getElementById('minuteHand').style.transform = `translate(-50%, 0) rotate(${minuteDeg}deg)`;
+  document.getElementById('hourHand').style.transform = `translate(-50%, 0) rotate(${hourDeg}deg)`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+</body>
+</html>
